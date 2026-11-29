@@ -1,9 +1,9 @@
 class Vizorplay < Formula
   desc "Football video clipping and analysis workstation"
   homepage "https://github.com/B03GHB4L1/VizorPlay"
-  url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.0.0/vizorplay-1.0.0-source.tar.gz"
-  version "1.0.0"
-  sha256 "0a24f1dfca664e513b77339eb5ace023d568a63294e98eb303e7bfeefe3a6589"
+  url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.0.1/vizorplay-1.0.1-source.tar.gz"
+  version "1.0.1"
+  sha256 "9f55cfc1ba8efa18138cc2a8a11909b0b0d195145b20849692f5c9876f62440a"
   license :cannot_represent # PolyForm Strict 1.0.0 (noncommercial, source-available); see LICENSE
 
   depends_on "node" => :build
