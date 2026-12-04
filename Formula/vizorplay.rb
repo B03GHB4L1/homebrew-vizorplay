@@ -1,9 +1,9 @@
 class Vizorplay < Formula
   desc "Football video clipping and analysis workstation"
   homepage "https://github.com/B03GHB4L1/VizorPlay"
-  url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.0.5/vizorplay-1.0.5-source.tar.gz"
-  version "1.0.5"
-  sha256 "c03cb80d324472b775108f4c5f6b5bfab5575dc9f114bdaf18a6ddc06315c9db"
+  url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.0.6/vizorplay-1.0.6-source.tar.gz"
+  version "1.0.6"
+  sha256 "1ef1f20a497b0904734db7dd0c4f678d0b590c9b33e6a4de1e7ed9bd6646dba2"
   license :cannot_represent # PolyForm Strict 1.0.0 (noncommercial, source-available); see LICENSE
 
   depends_on "node" => :build
@@ -28,6 +28,7 @@ class Vizorplay < Formula
     libexec.install "app", "ui", "requirements.txt"
     libexec.install "packaging/clipmaker_bootstrap.py"
     libexec.install "packaging/clipmaker_api_server.py"
+    libexec.install "packaging/match_store.py"
     libexec.install "packaging/process_owner.py"
     libexec.install "packaging/update_check.py"
     libexec.install "packaging/user_folders.py"
