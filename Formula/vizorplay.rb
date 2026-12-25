@@ -1,9 +1,9 @@
 class Vizorplay < Formula
   desc "Football video clipping and analysis workstation"
   homepage "https://github.com/B03GHB4L1/VizorPlay"
-  url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.0.6/vizorplay-1.0.6-source.tar.gz"
-  version "1.0.6"
-  sha256 "1ef1f20a497b0904734db7dd0c4f678d0b590c9b33e6a4de1e7ed9bd6646dba2"
+  url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.1.0/vizorplay-1.1.0-source.tar.gz"
+  version "1.1.0"
+  sha256 "091a0afb584953691443e49336b655391eee8ba929248e525bf3302ad27cd03c"
   license :cannot_represent # PolyForm Strict 1.0.0 (noncommercial, source-available); see LICENSE
 
   depends_on "node" => :build
@@ -11,15 +11,48 @@ class Vizorplay < Formula
   depends_on "ffmpeg"
   depends_on "python@3.12"
 
+  # The app's video player (libmpv, LGPL): the build tested with this release. Its @rpath name must
+  # stay as it is: rewriting it would break the signature of the app it is bundled in.
+  preserve_rpath
+
+  on_macos do
+    on_arm do
+      resource "libmpv" do
+        url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.1.0/vizorplay-1.1.0-libmpv-macos-arm64.tar.gz"
+        sha256 "200bbf0a6f36ec44c821e21c2d2daa179eed69e374b2cb711ec49af51dc13463"
+      end
+    end
+    on_intel do
+      resource "libmpv" do
+        url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.1.0/vizorplay-1.1.0-libmpv-macos-x64.tar.gz"
+        sha256 "80851b62335505a34a1167020105b2556bf4b789627ddfedfa811cffe133bc5d"
+      end
+    end
+  end
   def install
     if OS.mac?
       # Built first, while ui/ is still in the source tree.
       # Built here on the Mac, so the app is not quarantined like a download.
       # Homebrew provides the engine, so the app bundles none.
       system "npm", "ci", "--no-audit", "--no-fund"
-      (buildpath/"homebrew-app.json").write <<~JSON
-        {"bundle": {"resources": null, "createUpdaterArtifacts": false, "macOS": {"signingIdentity": "-"}}}
-      JSON
+      app_resources = nil
+      app_frameworks = []
+      if resources.any? { |item| item.name == "libmpv" }
+        # Where packaging/libmpv/stage.py puts them for the disk images.
+        resource("libmpv").stage do
+          (buildpath/"src-tauri/resources/libmpv-framework").install "libmpv.2.dylib"
+          (buildpath/"src-tauri/resources/libmpv").install Dir["*"]
+        end
+        app_resources = { "resources/backend/" => nil, "resources/libmpv/" => "libmpv/" }
+        app_frameworks = ["resources/libmpv-framework/libmpv.2.dylib"]
+      end
+      (buildpath/"homebrew-app.json").write JSON.generate(
+        "bundle" => {
+          "resources"              => app_resources,
+          "createUpdaterArtifacts" => false,
+          "macOS"                  => { "signingIdentity" => "-", "frameworks" => app_frameworks },
+        },
+      )
       ENV["VIZORPLAY_ENGINE_LAUNCHER"] = "#{opt_libexec}/vizorplay-engine"
       system "npm", "run", "tauri", "--", "build", "--bundles", "app", "--config", buildpath/"homebrew-app.json"
       prefix.install "src-tauri/target/release/bundle/macos/VizorPlay.app"
