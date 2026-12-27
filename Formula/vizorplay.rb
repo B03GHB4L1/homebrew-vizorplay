@@ -1,9 +1,9 @@
 class Vizorplay < Formula
   desc "Football video clipping and analysis workstation"
   homepage "https://github.com/B03GHB4L1/VizorPlay"
-  url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.1.0/vizorplay-1.1.0-source.tar.gz"
-  version "1.1.0"
-  sha256 "091a0afb584953691443e49336b655391eee8ba929248e525bf3302ad27cd03c"
+  url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.1.1/vizorplay-1.1.1-source.tar.gz"
+  version "1.1.1"
+  sha256 "4ac13a4d4cf6c9e3865fc3c58013ab3c4ce43183ad6dddf682af777147b8af6b"
   license :cannot_represent # PolyForm Strict 1.0.0 (noncommercial, source-available); see LICENSE
 
   depends_on "node" => :build
@@ -18,14 +18,14 @@ class Vizorplay < Formula
   on_macos do
     on_arm do
       resource "libmpv" do
-        url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.1.0/vizorplay-1.1.0-libmpv-macos-arm64.tar.gz"
-        sha256 "200bbf0a6f36ec44c821e21c2d2daa179eed69e374b2cb711ec49af51dc13463"
+        url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.1.1/vizorplay-1.1.1-libmpv-macos-arm64.tar.gz"
+        sha256 "1f764c28845c25774074a726e2b05a7daa3bb2aae28d25ee62dc567e7724bd5b"
       end
     end
     on_intel do
       resource "libmpv" do
-        url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.1.0/vizorplay-1.1.0-libmpv-macos-x64.tar.gz"
-        sha256 "80851b62335505a34a1167020105b2556bf4b789627ddfedfa811cffe133bc5d"
+        url "https://github.com/B03GHB4L1/VizorPlay/releases/download/v1.1.1/vizorplay-1.1.1-libmpv-macos-x64.tar.gz"
+        sha256 "5a338410dd998c04050157dbecbdeaaed5f4f4ef1908ebfe3e8808428107bc48"
       end
     end
   end
